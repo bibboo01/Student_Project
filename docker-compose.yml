@@ -1,0 +1,25 @@
+services:
+  db:
+    container_name: student_db_container
+    image: postgres:latest
+    restart: always
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: student_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  adminer:
+    container_name: student_db_container_adminer
+    image: adminer:latest
+    restart: always
+    ports:
+      - "8080:8080" 
+    depends_on:
+      - db
+
+volumes:
+  db_data:
