@@ -1,8 +1,19 @@
 import React, { useState } from "react";
 
+export interface Student {
+    id: number;
+    firstName: string;
+    lastName: string;
+    major: string;
+    faculty: string;
+    email: string;
+    phone: string;
+    createdAt?: string | Date | null;
+}
+
 interface StudentTableProps {
-    students: any[];
-    onEdit: (student: any) => void;
+    students: Student[];
+    onEdit: (student: Student) => void;
     onDelete: (studentId: number) => void;
     deletingId: number | null;
 }
@@ -43,7 +54,7 @@ export default function StudentTable({ students, onEdit, onDelete, deletingId }:
                 </thead>
                 <tbody>
                     {Array.isArray(pageStudents) && pageStudents.length > 0 ? (
-                        pageStudents.map((student: any, idx: number) => (
+                        pageStudents.map((student: Student, idx: number) => (
                             <tr key={student.id} className={idx % 2 === 0 ? "bg-white" : "bg-blue-50"}>
                                 <td className="border px-2 py-2 text-center truncate">{student.firstName}</td>
                                 <td className="border px-2 py-2 text-center truncate">{student.lastName}</td>

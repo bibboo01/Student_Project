@@ -1,4 +1,11 @@
+"use client";
+
+import { useSession, signOut } from "next-auth/react";
+import Link from "next/link";
+
 export default function Header() {
+	const { data: session } = useSession();
+
 	return (
 		<header className="w-full bg-gradient-to-r from-blue-600 to-blue-400 shadow-lg py-6 px-4 mb-8">
 			<div className="max-w-7xl mx-auto flex items-center justify-between">
@@ -10,7 +17,31 @@ export default function Header() {
 					</svg>
 					<span className="text-2xl md:text-3xl font-extrabold text-white drop-shadow">ระบบรับสมัครนักเรียน</span>
 				</div>
-				<span className="hidden md:block text-white/80 font-medium text-lg tracking-wide">Student Admission Portal</span>
+				
+				{session ? (
+					<div className="flex items-center gap-4">
+						<div className="text-right">
+							<p className="text-white font-medium">{(session.user as { username?: string })?.username}</p>
+							<p className="text-white/80 text-sm">{(session.user as { role?: string })?.role}</p>
+						</div>
+						<div className="flex items-center gap-2">
+							<Link
+								href="/profile"
+								className="bg-white/20 hover:bg-white/30 text-white px-3 py-1 rounded text-sm transition-colors"
+							>
+								โปรไฟล์
+							</Link>
+							<button
+								onClick={() => signOut({ callbackUrl: "/" })}
+								className="bg-white/20 hover:bg-white/30 text-white px-3 py-1 rounded text-sm transition-colors"
+							>
+								ออกจากระบบ
+							</button>
+						</div>
+					</div>
+				) : (
+					<span className="hidden md:block text-white/80 font-medium text-lg tracking-wide">Student Admission Portal</span>
+				)}
 			</div>
 		</header>
 	);

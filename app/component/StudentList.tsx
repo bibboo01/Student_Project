@@ -3,14 +3,14 @@
 import { useState } from "react";
 import { deleteStudent } from "../actions/studentActions";
 import AdmissionForm from "../component/AdmissionForm";
-import StudentTable from "../component/StudentTable";
+import StudentTable, { Student } from "../component/StudentTable";
 import { useRouter } from "next/navigation";
 import ConfirmDeleteModal from "./ConfirmDelete";
 
 
-export default function StudentList({ students }: { students: any[] }) {
+export default function StudentList({ students }: { students: Student[] }) {
     const [showForm, setShowForm] = useState(false);
-    const [editStudent, setEditStudent] = useState<any | null>(null);
+    const [editStudent, setEditStudent] = useState<Student | null>(null);
     const [deletingId, setDeletingId] = useState<number | null>(null);
     const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
     const router = useRouter();
@@ -25,7 +25,7 @@ export default function StudentList({ students }: { students: any[] }) {
         try {
             await deleteStudent(id);
             window.location.reload(); // reload เพื่ออัปเดตรายการ
-        } catch (e) {
+        } catch {
             alert("เกิดข้อผิดพลาดในการลบข้อมูล");
         } finally {
             setDeletingId(null);
@@ -33,7 +33,7 @@ export default function StudentList({ students }: { students: any[] }) {
         }
     };
 
-    const handleEdit = (student: any) => {
+    const handleEdit = (student: Student) => {
         setEditStudent(student);
         setShowForm(true);
     };
@@ -59,9 +59,9 @@ export default function StudentList({ students }: { students: any[] }) {
             {showForm && (
                 <>
                     {/* Backdrop */}
-                    <div className="fixed inset-0 z-40 bg-black/30 backdrop-blur-sm transition-all" />
+                    <div className="fixed inset-0 z-[60] bg-black/30 backdrop-blur-sm transition-all" />
                     {/* Modal */}
-                    <div className="fixed inset-0 z-50 flex items-center justify-center">
+                    <div className="fixed inset-0 z-[70] flex items-center justify-center">
                         <div className="relative w-full max-w-lg mx-auto">
                             <div className="p-0">
                                 <button onClick={handleClose} className="absolute top-2 right-2 text-gray-400 hover:text-red-500 text-2xl z-10">✕</button>
